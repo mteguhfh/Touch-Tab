@@ -394,7 +394,7 @@ final class PreviewPanel: NSPanel {
         guard let visible = screen?.visibleFrame else { return .zero }
         return NSPoint(
             x: anchorX ?? visible.midX - size.width / 2,
-            y: visible.minY + 80)
+            y: visible.midY - size.height / 2)
     }
 }
 
