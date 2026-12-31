@@ -49,6 +49,8 @@ Local fork of Touch-Tab 1.6.0 with:
 - **Window preview HUD**: while a 3-finger swipe is held, a floating panel shows the frontmost window of the app the system will select next. Uses ScreenCaptureKit (`SCScreenshotManager`, macOS 14+) with `CGWindowListCreateImage` fallback. Needs Screen Recording permission.
 - App sandbox removed (`Touch-Tab.entitlements` is empty) so the log file and window capture work.
 - Deployment target raised to macOS 12.3 (ScreenCaptureKit).
+- Event tap is listen-only (`.listenOnly`), because an active gesture tap at the HID level gates the cursor and clicks on macOS 15.
+- Use a stable code signing identity (e.g. a local self-signed certificate) so rebuilt binaries keep their Accessibility and Screen Recording permissions.
 
 Preview check without swiping:
 
@@ -56,10 +58,12 @@ Preview check without swiping:
 TOUCHTAB_PREVIEW_DEMO=1 open -a Touch-Tab
 ```
 
-Build (Intel, ad-hoc):
+Build (Intel; replace the signing identity with an available one, or use `-` for ad-hoc):
 
 ```sh
 xcodebuild -project Touch-Tab.xcodeproj -scheme Touch-Tab -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath .build \
-  ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build
+  ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Touch-Tab Local Signing" \
+  DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" build
 ```

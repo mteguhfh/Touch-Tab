@@ -7,7 +7,9 @@ class SwipeManager {
 
     private static var eventTap: CFMachPort? = nil
     private static let shared = SwipeManager(
-        appSwitcher: AppSwitcher { $0.post(tap: .cghidEventTap) },
+        // No system Cmd-Tab keys in HUD mode: the preview panel is the switcher
+        // and the selected app is activated when the gesture ends.
+        appSwitcher: AppSwitcher { _ in },
         onSwitch: { direction in
             TouchTabHaptics.step()
             PreviewController.shared.advance(direction == .right ? 1 : -1)
@@ -102,7 +104,10 @@ class SwipeManager {
         guard let tap = CGEvent.tapCreate(
             tap: .cghidEventTap,
             place: .headInsertEventTap,
-            options: .defaultTap,
+            // Listen only: an active tap on gesture events gates the cursor and
+            // clicks whenever a finger rests on the trackpad. Touch-Tab never
+            // swallows events, so nothing needs an active tap.
+            options: .listenOnly,
             eventsOfInterest: NSEvent.EventTypeMask.gesture.rawValue,
             callback: { proxy, type, cgEvent, userInfo in
                 return SwipeManager.eventHandler(proxy: proxy, eventType: type, cgEvent: cgEvent, userInfo: userInfo)
