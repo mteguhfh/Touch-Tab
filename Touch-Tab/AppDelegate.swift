@@ -25,6 +25,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         SwipeManager.start(hasAccess: PrivacyHelper.isProcessTrustedWithPrompt()) { [weak self] state in
             self?.updateStatusBarItem(state)
         }
+        startPreviewDemoIfRequested()
+    }
+
+    /// Runs the window preview on a timer so the HUD can be checked without
+    /// swiping: `TOUCHTAB_PREVIEW_DEMO=1 open -a Touch-Tab`.
+    private func startPreviewDemoIfRequested() {
+        guard ProcessInfo.processInfo.environment["TOUCHTAB_PREVIEW_DEMO"] == "1" else { return }
+        Timer.scheduledTimer(withTimeInterval: 2.5, repeats: true) { _ in
+            PreviewController.shared.advance(1)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
+                PreviewController.shared.finish()
+            }
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

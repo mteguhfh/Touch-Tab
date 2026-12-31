@@ -18,6 +18,10 @@
 		C9DDBBB9C8474E97A2060EC3 /* SwipeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58BC5B2828B3C4C30013EAD3 /* SwipeManager.swift */; };
 		A602D68C8F384C7A92DD74DC /* AppSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588922D329BB490400F7F843 /* AppSwitcher.swift */; };
 		D4F39D37D81F44F382FCFB41 /* SwipeManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00E872D51B7483BAFBED4F8 /* SwipeManagerTests.swift */; };
+		FF02A3C3ED5CCEF1CFF59269 /* TouchTabHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73AEB9F7AB784BDE415B695 /* TouchTabHaptics.swift */; };
+		5FA6248A611B0AA25F8C230A /* TouchTabPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C46102DC1D1DB17D6A918CD7 /* TouchTabPreview.swift */; };
+		4BA45C2FB463BE38C9D08607 /* TouchTabHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73AEB9F7AB784BDE415B695 /* TouchTabHaptics.swift */; };
+		1307C007E2875E97B36308A1 /* TouchTabPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C46102DC1D1DB17D6A918CD7 /* TouchTabPreview.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +37,8 @@
 		58FBBBE429D20D3600A15F66 /* BundleInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleInfo.swift; sourceTree = "<group>"; };
 		A00E872D51B7483BAFBED4F8 /* SwipeManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeManagerTests.swift; sourceTree = "<group>"; };
 		193A89994D2C47E1A2C4CFD4 /* Touch-TabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Touch-TabTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C73AEB9F7AB784BDE415B695 /* TouchTabHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchTabHaptics.swift; sourceTree = "<group>"; };
+		C46102DC1D1DB17D6A918CD7 /* TouchTabPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchTabPreview.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -66,6 +72,8 @@
 				588922D329BB490400F7F843 /* AppSwitcher.swift */,
 				58DE49C929D09BB70025BE44 /* AboutView.swift */,
 				58D3F9F32A8E14C80021A532 /* PrivacyHelper.swift */,
+				C73AEB9F7AB784BDE415B695 /* TouchTabHaptics.swift */,
+				C46102DC1D1DB17D6A918CD7 /* TouchTabPreview.swift */,
 			);
 			path = "Touch-Tab";
 			sourceTree = "<group>";
@@ -170,6 +178,8 @@
 				58BC5B2F28B3C4C30013EAD3 /* main.swift in Sources */,
 				58DE49CA29D09BB70025BE44 /* AboutView.swift in Sources */,
 				58D3F9F42A8E14C80021A532 /* PrivacyHelper.swift in Sources */,
+				FF02A3C3ED5CCEF1CFF59269 /* TouchTabHaptics.swift in Sources */,
+				5FA6248A611B0AA25F8C230A /* TouchTabPreview.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -179,6 +189,8 @@
 			files = (
 				C9DDBBB9C8474E97A2060EC3 /* SwipeManager.swift in Sources */,
 				A602D68C8F384C7A92DD74DC /* AppSwitcher.swift in Sources */,
+				4BA45C2FB463BE38C9D08607 /* TouchTabHaptics.swift in Sources */,
+				1307C007E2875E97B36308A1 /* TouchTabPreview.swift in Sources */,
 				D4F39D37D81F44F382FCFB41 /* SwipeManagerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -236,7 +248,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -290,7 +302,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -308,7 +320,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -321,7 +333,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.6.0;
+				MARKETING_VERSION = "1.6.1-haptic";
 				PRODUCT_BUNDLE_IDENTIFIER = "ris58h.Touch-Tab.debug";
 				PRODUCT_NAME = "$(TARGET_NAME) Debug";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -339,7 +351,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -352,7 +364,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.6.0;
+				MARKETING_VERSION = "1.6.1-haptic";
 				PRODUCT_BUNDLE_IDENTIFIER = "ris58h.Touch-Tab";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

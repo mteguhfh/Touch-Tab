@@ -6,14 +6,36 @@ class SwipeManager {
     private let appSwitcherUIDelay: Double = 0.2
 
     private static var eventTap: CFMachPort? = nil
-    private static let shared = SwipeManager(appSwitcher: AppSwitcher { $0.post(tap: .cghidEventTap) })
+    private static let shared = SwipeManager(
+        appSwitcher: AppSwitcher { $0.post(tap: .cghidEventTap) },
+        onSwitch: { direction in
+            TouchTabHaptics.step()
+            PreviewController.shared.advance(direction == .right ? 1 : -1)
+        },
+        onSelect: {
+            TouchTabHaptics.select()
+            PreviewController.shared.finish()
+        },
+        onTouches: { touches in
+            TouchTabHaptics.touches(touches)
+        })
 
     private let appSwitcher: AppSwitcher
     private let now: () -> Date
+    private let onSwitch: (EventType.Direction) -> Void
+    private let onSelect: () -> Void
+    private let onTouches: (Set<NSTouch>) -> Void
 
-    init(appSwitcher: AppSwitcher, now: @escaping () -> Date = Date.init) {
+    init(appSwitcher: AppSwitcher,
+         now: @escaping () -> Date = Date.init,
+         onSwitch: @escaping (EventType.Direction) -> Void = { _ in },
+         onSelect: @escaping () -> Void = {},
+         onTouches: @escaping (Set<NSTouch>) -> Void = { _ in }) {
         self.appSwitcher = appSwitcher
         self.now = now
+        self.onSwitch = onSwitch
+        self.onSelect = onSelect
+        self.onTouches = onTouches
     }
 
     // Event state.
@@ -31,6 +53,13 @@ class SwipeManager {
             appSwitcher.cmdTab()
         case .end:
             appSwitcher.selectInAppSwitcher()
+        }
+
+        switch eventType {
+        case .startOrContinue(let direction):
+            onSwitch(direction)
+        case .end:
+            onSelect()
         }
     }
 
@@ -107,6 +136,7 @@ class SwipeManager {
     }
     
     func handle(_ touches: Set<NSTouch>) {
+        onTouches(touches)
         // Sometimes there are empty touch events that we have to skip. There are no empty touch events if Mission Control or App Expose use 3-finger swipes though.
         if touches.isEmpty {
             return

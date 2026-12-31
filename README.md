@@ -39,3 +39,27 @@ See [Apple’s guide to safely opening apps](https://support.apple.com/en-us/102
 It's a [known issue](https://github.com/ris58h/Touch-Tab/issues/1). The workaround is to setup `Mission Control` or `App Expose` to use 3-finger swipe in `System Settings > Trackpad > More Gestures`.
 ### It still doesn't work
 Please create an [issue](https://github.com/ris58h/Touch-Tab/issues).
+
+## Fork additions (mteguhfh)
+
+Local fork of Touch-Tab 1.6.0 with:
+
+- **Haptic tick** on every App Switcher step and `SELECT` on release.
+- **Finger trace log** at `~/touch-tab-fingers.log` (`raw=/eff=/resting=/ended=` counts per touch event).
+- **Window preview HUD**: while a 3-finger swipe is held, a floating panel shows the frontmost window of the app the system will select next. Uses ScreenCaptureKit (`SCScreenshotManager`, macOS 14+) with `CGWindowListCreateImage` fallback. Needs Screen Recording permission.
+- App sandbox removed (`Touch-Tab.entitlements` is empty) so the log file and window capture work.
+- Deployment target raised to macOS 12.3 (ScreenCaptureKit).
+
+Preview check without swiping:
+
+```sh
+TOUCHTAB_PREVIEW_DEMO=1 open -a Touch-Tab
+```
+
+Build (Intel, ad-hoc):
+
+```sh
+xcodebuild -project Touch-Tab.xcodeproj -scheme Touch-Tab -configuration Release \
+  -destination 'generic/platform=macOS' -derivedDataPath .build \
+  ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build
+```
